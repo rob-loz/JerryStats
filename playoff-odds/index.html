@@ -22,6 +22,11 @@ _fns:{},
 draw:function(name,fn){if(fn)this._fns[name]=fn;fn=this._fns[name];if(!fn)return;document.querySelectorAll('[data-draw="'+name+'"]').forEach(function(el){fn(el);});}};
 (function(){var w=window.innerWidth,tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(window.innerWidth===w)return;w=window.innerWidth;dash.draw('trends');},150);});})();
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2f6fd6">
 </head>
 <body>
 <div class="page">
@@ -334,5 +339,6 @@ dash.draw('fxbody', (tb) => {
 
 <p class="dk-note" style="margin-top:24px">Snapshot after week 12, data from the Sleeper API.</p>
 </div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
