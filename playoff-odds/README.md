@@ -61,10 +61,11 @@ Things to watch out for:
 One self-contained file with the data built in. It loads d3 7.8.5 from cdnjs for the trend charts. Sections, top to bottom:
 1. Title, "After week N of 15", most likely top 4 and bottom 4, and the biggest mover this week.
 2. **Playoff odds and strength of schedule** table: team, owner, W-L, Pts / gm, against / gm, played SoS rank, remaining SoS and rank, Top 4 (with bar), Top 4 vs last week, Bottom 4 (with bar) and projected wins. A line under 4th marks the playoff cut.
-3. **How the odds have moved:** a small chart per team with top 4 (green) and bottom 4 (red) lines by week. Buttons switch between Both, Top 4 and Bottom 4. Tap or hover shows that week's record and both chances.
-4. **Chance of each finishing position** heatmap (1st to 10th).
-5. **Remaining fixtures and win chances:** opponent and win chance per week.
-6. A collapsible "How the odds are worked out" section.
+3. **Path to the playoffs:** two tables, one for making the top 4 and one for avoiding the bottom 4. For each team: the chance of the outcome if it wins 0, 1, 2 or all of its remaining games (read from the same 50,000 simulated seasons, so it already allows for the other games), a short "What it takes" verdict, and the single remaining game that moves its chance the most. Clinched, eliminated, safe and stuck-in-the-bottom-4 are exact, checked against every possible set of remaining results rather than simulated. `odds.py` builds this data (the `path` block in `window.__DATA`) each week.
+4. **How the odds have moved:** a small chart per team with top 4 (green) and bottom 4 (red) lines by week. Buttons switch between Both, Top 4 and Bottom 4. Tap or hover shows that week's record and both chances.
+5. **Chance of each finishing position** heatmap (1st to 10th).
+6. **Remaining fixtures and win chances:** opponent and win chance per week.
+7. A collapsible "How the odds are worked out" section.
 
 Design decisions I asked for (keep these):
 - No highlighting of the Tusken Raiders anywhere.
